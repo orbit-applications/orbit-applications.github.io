@@ -2,241 +2,453 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
 <title>Meeting · Str8Tech</title>
+<link rel="icon" href="https://crewbot.tailb88b1c.ts.net/admin/img/favicon-64.png">
+<link rel="apple-touch-icon" href="https://crewbot.tailb88b1c.ts.net/admin/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://crewbot.tailb88b1c.ts.net/admin/suite.css">
 <style>
-  :root { --lime: #A6CE39; --bg: #000; --fg: #fff; --dim: #9a9a9a; --card: #111; --line: #262626; --red: #ff5a5a; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; background: var(--bg); color: var(--fg); overflow-x: hidden; }
-  body { font: 18px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 18px 20px 32px; }
-  .logo { font-weight: 800; font-size: 22px; }
-  .logo span { color: var(--lime); }
-  h1 { font-size: clamp(24px, 6vw, 32px); margin: 10px 0 4px; line-height: 1.15; }
-  .note { color: var(--dim); font-size: 15px; margin: 4px 0 12px; }
-  .join { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-top: 16px; }
-  .join input { width: 100%; min-height: 56px; border-radius: 12px; border: 2px solid #333; background: #0c0c0c; color: #fff; font-size: 18px; padding: 0 14px; margin: 6px 0; }
-  .btn { display: block; width: 100%; min-height: 60px; border-radius: 16px; border: 0; font-size: 20px; font-weight: 800; cursor: pointer; background: var(--lime); color: #000; margin-top: 8px; }
-  .btn.ghost { background: transparent; color: var(--fg); border: 2px solid #444; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
-  .tile { position: relative; border-radius: 16px; overflow: hidden; background: #111; border: 1px solid var(--line); aspect-ratio: 4/3; }
-  .tile video { width: 100%; height: 100%; object-fit: cover; display: block; background: #000; }
-  .tile .name { position: absolute; left: 10px; bottom: 8px; background: rgba(0,0,0,.65); padding: 4px 10px; border-radius: 999px; font-size: 14px; font-weight: 700; }
-  .tile .off { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); font-size: 16px; }
-  .controls { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-  .controls .btn { flex: 1; min-width: 140px; margin-top: 0; min-height: 56px; font-size: 18px; }
-  .controls .btn.ghost.on { border-color: var(--lime); color: var(--lime); }
-  .controls .btn.end { background: var(--red); color: #fff; }
-  .hidden { display: none !important; }
+  html, body { height: 100%; }
+  body { overflow-x: hidden; }
+  .lobby { min-height: 100%; display: flex; flex-direction: column; }
+  .lb-top { display: flex; align-items: center; gap: 10px; padding: calc(14px + var(--sat)) 22px 0; font-weight: 700; font-size: 17px; }
+  .lb-top img { width: 30px; height: 30px; border-radius: 8px; }
+  .lb-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 48px; align-items: center; max-width: 1120px; width: 100%; margin: 0 auto; padding: 28px 24px 40px; }
+  .preview { position: relative; aspect-ratio: 16 / 9; border-radius: 22px; background: #202124; overflow: hidden; box-shadow: var(--shadow-2); display: flex; align-items: center; justify-content: center; }
+  .preview video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .preview.off video { display: none; }
+  .preview .msg { color: #E8EAED; font-size: 16px; text-align: center; padding: 20px; position: relative; }
+  .preview .av { width: 96px; height: 96px; font-size: 40px; display: none; }
+  .preview.off .av { display: flex; }
+  .preview .pbar { position: absolute; left: 0; right: 0; bottom: 16px; display: flex; justify-content: center; gap: 14px; z-index: 2; }
+  .rbtn { width: 54px; height: 54px; border-radius: 27px; border: 1px solid rgba(255,255,255,.5); background: rgba(32,33,36,.35); color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: background .15s; }
+  .rbtn:hover { background: rgba(255,255,255,.15); }
+  .rbtn.off { background: #EA4335; border-color: #EA4335; }
+  .rbtn svg { width: 24px; height: 24px; }
+  .side h1 { font-size: 30px; font-weight: 600; letter-spacing: -.5px; margin: 0 0 6px; line-height: 1.2; }
+  .side .when { color: var(--text-2); font-size: 15px; margin-bottom: 4px; }
+  .side .who { color: var(--text-2); font-size: 14px; margin: 18px 0 18px; display: flex; align-items: center; gap: 10px; min-height: 26px; }
+  .side .who .faces { display: inline-flex; }
+  .side .who .faces .av { margin-left: -6px; box-shadow: 0 0 0 2px var(--bg); }
+  .side .who .faces .av:first-child { margin-left: 0; }
+  .side .err { color: var(--red); font-size: 14px; min-height: 1.4em; margin-top: 10px; }
+  .side .name { max-width: 340px; margin-bottom: 12px; }
+  .side .join-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .side .join-row .btn { height: 48px; padding: 0 26px; border-radius: 24px; font-size: 15px; }
+
+  .stage { position: fixed; inset: 0; background: #202124; color: #fff; display: flex; flex-direction: column; }
+  .stage-main { flex: 1; min-height: 0; display: flex; }
+  .grid { flex: 1; min-width: 0; display: grid; gap: 10px; padding: calc(14px + var(--sat)) 14px 6px; grid-template-columns: repeat(var(--cols, 1), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); }
+  .tile { position: relative; border-radius: 14px; overflow: hidden; background: #3C4043; display: flex; align-items: center; justify-content: center; min-height: 0; transition: box-shadow .2s; }
+  .tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #3C4043; }
+  .tile.me video { transform: scaleX(-1); }
+  .tile.me.screen video, .tile.me.back video { transform: none; }
+  .tile.screen video { object-fit: contain; background: #000; }
+  .tile.novideo video { opacity: 0; }
+  .tile .av { width: 88px; height: 88px; font-size: 36px; }
+  .tile:not(.novideo) .av { display: none; }
+  .tile .nm { position: absolute; left: 12px; bottom: 10px; font-size: 14px; font-weight: 500; text-shadow: 0 1px 3px rgba(0,0,0,.6); display: flex; align-items: center; gap: 6px; z-index: 2; }
+  .tile .st { position: absolute; top: 50%; left: 50%; transform: translate(-50%, 56px); color: rgba(255,255,255,.7); font-size: 13px; z-index: 2; }
+  .tile.speaking { box-shadow: inset 0 0 0 3px #8AB4F8; }
+  .grid.pip .tile.me { position: absolute; right: 24px; bottom: 96px; width: 220px; height: 124px; z-index: 5; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+  .people { width: 340px; margin: 14px 14px 6px 0; border-radius: 16px; background: #fff; color: var(--text); display: flex; flex-direction: column; overflow: hidden; }
+  .people .ph { display: flex; align-items: center; padding: 16px 12px 8px 20px; font-size: 18px; font-weight: 600; }
+  .people .ph span { flex: 1; }
+  .people .pl { overflow-y: auto; padding: 4px 8px 12px; }
+  .people .pp { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; }
+  .people .inv { margin: 4px 20px 12px; }
+  .bar { display: flex; align-items: center; gap: 10px; padding: 12px 18px calc(14px + var(--sab)); }
+  .bar .meta { flex: 1; min-width: 0; font-size: 15px; display: flex; gap: 10px; align-items: center; }
+  .bar .meta b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .meta span { color: #BDC1C6; }
+  .bar .center { display: flex; gap: 10px; }
+  .bar .right { flex: 1; display: flex; justify-content: flex-end; gap: 6px; }
+  .cb { width: 48px; height: 48px; border-radius: 24px; background: #3C4043; color: #fff; display: inline-flex; align-items: center; justify-content: center; transition: background .15s; position: relative; }
+  .cb:hover { background: #4A4E51; }
+  .cb.off { background: #EA4335; }
+  .cb.on { background: #8AB4F8; color: #202124; }
+  .cb.end { background: #EA4335; width: 64px; }
+  .cb.end:hover { background: #F05545; }
+  .cb.plain { background: transparent; }
+  .cb.plain:hover { background: #3C4043; }
+  .cb svg { width: 22px; height: 22px; }
+  .cb .n { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; border-radius: 9px; background: #8AB4F8; color: #202124; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+  .banner { position: fixed; top: calc(14px + var(--sat)); left: 50%; transform: translateX(-50%); z-index: 20; background: #fff; color: var(--text); border-radius: 12px; padding: 10px 16px; font-size: 14px; box-shadow: var(--shadow-3); display: none; }
+  .banner.show { display: block; animation: pop .2s var(--ease); }
+  .left { text-align: center; padding: 22vh 20px; }
+  .left h1 { font-size: 30px; font-weight: 600; margin: 0 0 8px; }
+  .left .btns { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .lb-main { grid-template-columns: 1fr; gap: 22px; padding: 16px 16px 30px; }
+    .side { text-align: center; }
+    .side .who, .side .join-row { justify-content: center; }
+    .side .name { margin: 0 auto 12px; }
+    .bar .meta, .bar .right .opt { display: none; }
+    .bar { justify-content: center; }
+    .bar .right { flex: 0; }
+    .people { position: fixed; inset: 0; width: auto; margin: 0; border-radius: 0; z-index: 30; padding-top: var(--sat); }
+    .grid.pip .tile.me { width: 110px; height: 150px; right: 14px; bottom: 90px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="logo">Str8<span>Tech</span></div>
-  <h1 id="title">Meeting</h1>
-  <p class="note" id="note"></p>
-
-  <div class="join" id="joinBox">
-    <p class="note" id="whoLine"></p>
-    <input id="nameIn" type="text" placeholder="Your name" maxlength="40" autocomplete="name">
-    <button class="btn" id="joinBtn">Join meeting</button>
-  </div>
-
-  <div id="room" class="hidden">
-    <div class="grid" id="grid"></div>
-    <div class="controls">
-      <button class="btn ghost" id="muteBtn">Mute</button>
-      <button class="btn ghost" id="camBtn">Camera off</button>
-      <button class="btn ghost" id="flipBtn">Flip camera</button>
-      <button class="btn end" id="leaveBtn">Leave</button>
+<div class="lobby" id="lobby">
+  <div class="lb-top"><img src="https://crewbot.tailb88b1c.ts.net/admin/img/icon-192.png" alt="">Str8Tech Meetings</div>
+  <div class="lb-main">
+    <div class="preview off" id="preview">
+      <video autoplay playsinline muted></video>
+      <span class="av" id="pvAv"></span>
+      <div class="msg" id="pvMsg">Starting camera…</div>
+      <div class="pbar"><button class="rbtn" id="pvMic" aria-label="Turn microphone off"></button><button class="rbtn" id="pvCam" aria-label="Turn camera off"></button></div>
+    </div>
+    <div class="side">
+      <h1 id="title">Meeting</h1>
+      <div class="when" id="when"></div>
+      <div class="who" id="who"></div>
+      <input class="input name hidden" id="nameIn" placeholder="Your name" maxlength="40" autocomplete="name">
+      <div class="join-row"><button class="btn" id="joinBtn" disabled>Join now</button><button class="btn ghost" id="copyBtn">Copy invite link</button></div>
+      <div class="err" id="err"></div>
     </div>
   </div>
 </div>
-<!-- GitHub Pages copy: config lives next to this page (meet/config.js),
-     not in ../call/ — the /call/ directory is a separate deploy. -->
+
+<div class="stage hidden" id="stage">
+  <div class="stage-main">
+    <div class="grid" id="grid"></div>
+    <aside class="people hidden" id="people"><div class="ph"><span>People</span><button class="ibtn" id="peopleClose" aria-label="Close"></button></div><button class="btn soft inv" id="inviteBtn"></button><div class="pl" id="plist"></div></aside>
+  </div>
+  <div class="bar">
+    <div class="meta"><b id="clock"></b><span>|</span><b id="mtitle"></b></div>
+    <div class="center">
+      <button class="cb" id="micBtn" title="Microphone"></button>
+      <button class="cb" id="camBtn" title="Camera"></button>
+      <button class="cb opt" id="shareBtn" title="Present your screen"></button>
+      <button class="cb" id="flipBtn" title="Flip camera"></button>
+      <button class="cb end" id="leaveBtn" title="Leave the call"></button>
+    </div>
+    <div class="right"><button class="cb plain" id="peopleBtn" title="People"></button><button class="cb plain opt" id="linkBtn" title="Copy invite link"></button></div>
+  </div>
+</div>
+<div class="banner" id="banner"></div>
+
 <script src="config.js"></script>
 <script>
 (function () {
+  'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  var base = (window.STR8TECH_CALL ? STR8TECH_CALL.base() : location.origin).replace(/\/$/, '');
-  var wsBase = (window.STR8TECH_CALL ? STR8TECH_CALL.wsUrl() : location.origin.replace(/^http/, 'ws') + '/ws');
+  var P = {
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+    micOff: '<path d="M15 9.5V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.6 2.5M5 11a7 7 0 0 0 11.3 5.5M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/>',
+    cam: '<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',
+    camOff: '<path d="M15.5 13.5v1.5a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h1M10 6h2.5a3 3 0 0 1 3 3v1.5l6-3.5v10M3 3l18 18"/>',
+    screen: '<rect x="2.5" y="4" width="19" height="13" rx="2.5"/><path d="M8 21h8M12 17v4M12 13V8M9.5 10.5 12 8l2.5 2.5"/>',
+    flip: '<path d="M4 9a8 8 0 0 1 14.5-3M20 4v4h-4M20 15a8 8 0 0 1-14.5 3M4 20v-4h4"/>',
+    hang: '<path d="M3.5 14.5c4.7-4.4 12.3-4.4 17 0l-1.8 2.6-3.6-1.2-.4-2.6a10 10 0 0 0-5.4 0l-.4 2.6-3.6 1.2z"/>',
+    people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5"/>',
+    link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+  };
+  function play(v, stream, self) {
+    v.autoplay = true; v.playsInline = true; v.setAttribute('playsinline', '');
+    if (self) { v.muted = true; v.defaultMuted = true; }
+    v.srcObject = stream || null;
+    if (stream) { var p = v.play(); if (p && p.catch) p.catch(function () { setTimeout(function () { v.play().catch(function () {}); }, 300); }); }
+  }
+  function svg(n) { return '<svg class="i" viewBox="0 0 24 24">' + P[n] + '</svg>'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function color(s) { var h = 0; s = String(s || ''); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return ['#1A73E8', '#7C3AED', '#DB2777', '#EA580C', '#16A34A', '#0891B2', '#CA8A04', '#4F46E5', '#DC2626', '#0D9488'][h % 10]; }
+  function av(name) { return '<span class="av" style="--c:' + color(name) + '">' + esc((name || '?').trim().charAt(0).toUpperCase()) + '</span>'; }
+  var TZ = 'America/Edmonton';
+
+  // Same server the page came from (works on the Pi and on a local test copy).
+  // The Pi (same origin there; the str8tech.ca copy points at it through config.js).
+  var base = (window.STR8TECH_CALL && STR8TECH_CALL.server ? STR8TECH_CALL.server : location.origin).replace(/\/$/, '');
+  var wsUrl = base.replace(/^http/, 'ws') + '/hub/meet';
+  var staffPin = ''; try { staffPin = localStorage.getItem('str8tech-pin') || ''; } catch (e) {}
+  var isHost = false, waitingList = [];
   var meetingId = new URLSearchParams(location.search).get('id') || '';
-  var STUN = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
-  var ws = null, myId = null, myName = 'Guest', stream = null, facing = 'user';
-  var pcs = {}; // peerId -> { pc, name, tile, video }
-  var muted = false, camOff = false;
-  // The active profile (localStorage 'str8tech-rep', set on the Profiles
-  // page) is who joins as — no name is asked for when the suite knows who
-  // you are. Guests with no active profile still type a name.
-  var profileName = (localStorage.getItem('str8tech-rep') || '').trim();
-  if (profileName) {
-    myName = profileName;
-    $('nameIn').value = profileName;
-    $('nameIn').classList.add('hidden');
-    $('whoLine').textContent = 'Joining as ' + profileName + '.';
+  var inviteUrl = 'https://str8tech.ca/meet/room.html?id=' + encodeURIComponent(meetingId);
+  var ICE = { iceServers: [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }] };
+  var ws = null, stream = null, camTrack = null, screenTrack = null, facing = 'user';
+  var micOn = true, camOn = true, meeting = null, startedAt = 0, myName = 'Guest';
+  var peers = {}; // id -> { pc, name, tile, video, stream, meter }
+  var isTouch = matchMedia('(hover: none)').matches;
+  var profileName = ''; try { profileName = (localStorage.getItem('str8tech-rep') || '').trim(); } catch (e) {}
+
+  $('pvMic').innerHTML = svg('mic'); $('pvCam').innerHTML = svg('cam');
+  $('micBtn').innerHTML = svg('mic'); $('camBtn').innerHTML = svg('cam'); $('shareBtn').innerHTML = svg('screen'); $('flipBtn').innerHTML = svg('flip');
+  $('leaveBtn').innerHTML = svg('hang'); $('peopleBtn').innerHTML = svg('people') + '<span class="n" id="pcount">1</span>'; $('linkBtn').innerHTML = svg('link');
+  $('peopleClose').innerHTML = svg('close'); $('inviteBtn').innerHTML = svg('plus') + 'Copy invite link';
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) || isTouch) $('shareBtn').classList.add('hidden');
+  if (!isTouch) $('flipBtn').classList.add('hidden');
+
+  if (profileName) { myName = profileName; $('who').textContent = 'Joining as ' + profileName; }
+  else { $('nameIn').classList.remove('hidden'); }
+  $('pvAv').outerHTML = av(myName).replace('class="av"', 'class="av" id="pvAv"');
+
+  function banner(t, ms) { var b = $('banner'); b.textContent = t; b.classList.add('show'); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('show'); }, ms || 3000); }
+  function copy(t) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { banner('Invite link copied'); }); }
+  function fmtWhen(m) {
+    var d = new Date(m.date + 'T12:00:00');
+    var s = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    if (m.start) { var p = m.start.split(':'), h = +p[0]; s += ' · ' + (h % 12 || 12) + ':' + p[1] + ' ' + (h < 12 ? 'AM' : 'PM') + ' Calgary time'; }
+    return s + (m.person ? ' · Hosted by ' + m.person : '');
   }
 
-  function note(t) { $('note').textContent = t || ''; }
-  // Meeting title (public, no PIN). This page is served from a public
-  // origin (str8tech.ca) while the API lives on the Pi, so the lookup can
-  // fail for reasons that have nothing to do with the link (blocked fetch,
-  // API briefly unreachable). The title is a nicety, not a gate: on any
-  // failure keep the generic "Meeting" title and leave the join box alone
-  // — joining still works, and the server checks the meeting id when you
-  // join and says so if it does not exist.
-  fetch(base + '/api/meetings/' + encodeURIComponent(meetingId)).then(function (r) {
-    if (!r.ok) throw new Error('no meeting');
-    return r.json();
-  }).then(function (m) {
-    $('title').textContent = m.title;
-    note(new Date(m.date + 'T12:00:00').toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' }) + (m.start ? ' · ' + m.start : '') + (m.person ? ' · Hosted by ' + m.person : ''));
-  }).catch(function () { $('title').textContent = 'Meeting'; });
+  // ---------- lobby ----------
+  fetch(base + '/api/meetings/' + encodeURIComponent(meetingId)).then(function (r) { if (!r.ok) throw new Error('missing'); return r.json(); }).then(function (m) {
+    meeting = m;
+    document.title = m.title + ' · Str8Tech';
+    $('title').textContent = m.title; $('mtitle').textContent = m.title;
+    $('when').textContent = fmtWhen(m);
+    $('joinBtn').disabled = false;
+  }).catch(function () {
+    $('title').textContent = 'Meeting not found';
+    $('when').textContent = 'This link is wrong or the meeting was deleted. Check the link and try again.';
+    $('joinBtn').classList.add('hidden'); $('copyBtn').classList.add('hidden');
+  });
+  function getMedia(video) {
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }, video: video ? { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } } : false });
+  }
+  function startPreview() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('pvMsg').textContent = 'This browser cannot do video calls. Try Chrome or Safari.'; return; }
+    getMedia(true).catch(function (e) { if (e.name === 'NotAllowedError') throw e; return getMedia(false); }).then(function (s) {
+      stream = s; camTrack = s.getVideoTracks()[0] || null; camOn = !!camTrack;
+      $('pvMsg').textContent = camTrack ? '' : 'No camera found';
+      updatePreview();
+    }).catch(function (e) {
+      $('pvMsg').innerHTML = e.name === 'NotAllowedError' ? 'Camera and microphone are blocked.<br><span style="font-size:13px;opacity:.8">Allow them for this site in your browser settings, then reload.</span>' : 'Could not start the camera or microphone.';
+      $('err').textContent = 'You can still join, but nobody will see or hear you.';
+    });
+  }
+  function updatePreview() {
+    var pv = $('preview'), v = pv.querySelector('video');
+    play(v, camOn && camTrack ? new MediaStream([camTrack]) : null, true);
+    pv.classList.toggle('off', !(camOn && camTrack));
+    $('pvMic').innerHTML = svg(micOn ? 'mic' : 'micOff'); $('pvMic').classList.toggle('off', !micOn);
+    $('pvCam').innerHTML = svg(camOn ? 'cam' : 'camOff'); $('pvCam').classList.toggle('off', !camOn);
+    if (stream) stream.getAudioTracks().forEach(function (t) { t.enabled = micOn; });
+  }
+  $('pvMic').onclick = function () { micOn = !micOn; updatePreview(); };
+  $('pvCam').onclick = function () { camOn = !camOn; if (camTrack) camTrack.enabled = camOn; updatePreview(); };
+  $('copyBtn').onclick = function () { copy(inviteUrl); };
+  $('nameIn').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('joinBtn').click(); });
+  startPreview();
 
-  function tileFor(id, name, isMe) {
-    var t = document.createElement('div'); t.className = 'tile'; t.id = 'tile-' + id;
-    var v = document.createElement('video'); v.playsInline = true; v.autoplay = true; if (isMe) v.muted = true;
-    t.appendChild(v);
-    var n = document.createElement('span'); n.className = 'name'; n.textContent = name + (isMe ? ' (you)' : '');
-    t.appendChild(n);
-    $('grid').appendChild(t);
-    return { tile: t, video: v };
-  }
-  function removeTile(id) {
-    var t = document.getElementById('tile-' + id);
-    if (t) t.remove();
-  }
-  function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
-  function newPc(peerId) {
-    var pc = new RTCPeerConnection(STUN);
-    pc.onicecandidate = function (e) { if (e.candidate) send({ type: 'meet-ice', to: peerId, candidate: e.candidate }); };
-    pc.ontrack = function (e) {
-      var p = pcs[peerId];
-      if (p) p.video.srcObject = e.streams[0];
-    };
-    if (stream) stream.getTracks().forEach(function (t) { pc.addTrack(t, stream); });
-    return pc;
-  }
-  function connectTo(peerId, name) {
-    if (pcs[peerId]) return;
-    var el = tileFor(peerId, name, false);
-    var pc = newPc(peerId);
-    pcs[peerId] = { pc: pc, name: name, video: el.video, tile: el.tile };
-    // I joined after them: I make the offer.
-    pc.createOffer().then(function (offer) {
-      return pc.setLocalDescription(offer);
-    }).then(function () {
-      send({ type: 'meet-offer', to: peerId, sdp: pc.localDescription });
-    }).catch(function () {});
-  }
-  function closePeer(peerId) {
-    var p = pcs[peerId];
-    if (!p) return;
-    try { p.pc.close(); } catch (e) {}
-    delete pcs[peerId];
-    removeTile(peerId);
-  }
-
+  // ---------- in the call ----------
   $('joinBtn').onclick = function () {
-    myName = (profileName || $('nameIn').value.trim() || 'Guest').slice(0, 40);
-    var md = navigator.mediaDevices;
-    if (!md || !md.getUserMedia) { note('This browser cannot do video calls.'); return; }
+    if (!profileName) { var n = $('nameIn').value.trim(); if (!n) { $('nameIn').focus(); $('err').textContent = 'Type your name so people know who you are.'; return; } myName = n.slice(0, 40); }
     $('joinBtn').disabled = true;
-    md.getUserMedia({ video: { facingMode: facing }, audio: true }).then(function (s) {
-      stream = s;
-      $('joinBox').classList.add('hidden');
-      $('room').classList.remove('hidden');
-      var me = tileFor('me', myName, true);
-      me.video.srcObject = s;
-      ws = new WebSocket(wsBase);
-      ws.onopen = function () { send({ type: 'meet-join', meeting: meetingId, name: myName }); };
-      ws.onclose = function () { note('Connection lost.'); };
-      ws.onmessage = function (e) {
-        var m; try { m = JSON.parse(e.data); } catch (x) { return; }
-        if (m.type === 'meet-error') { note(m.text || 'Could not join.'); return; }
-        if (m.type === 'meet-joined') {
-          myId = m.id;
-          (m.peers || []).forEach(function (p) { connectTo(p.id, p.name); });
-          return;
-        }
-        if (m.type === 'meet-peer-joined') {
-          // They joined after me: they will offer to me. Just make a tile and a connection.
-          if (!pcs[m.id]) {
-            var el = tileFor(m.id, m.name, false);
-            var pc = newPc(m.id);
-            pcs[m.id] = { pc: pc, name: m.name, video: el.video, tile: el.tile };
-          }
-          return;
-        }
-        if (m.type === 'meet-peer-left') { closePeer(m.id); return; }
-        if (m.type === 'meet-offer') {
-          var p = pcs[m.from];
-          if (!p) {
-            var el2 = tileFor(m.from, 'Guest', false);
-            var pc2 = newPc(m.from);
-            pcs[m.from] = { pc: pc2, name: 'Guest', video: el2.video, tile: el2.tile };
-            p = pcs[m.from];
-          }
-          p.pc.setRemoteDescription(new RTCSessionDescription(m.sdp)).then(function () {
-            return p.pc.createAnswer();
-          }).then(function (answer) {
-            return p.pc.setLocalDescription(answer);
-          }).then(function () {
-            send({ type: 'meet-answer', to: m.from, sdp: p.pc.localDescription });
-          }).catch(function () {});
-          return;
-        }
-        if (m.type === 'meet-answer') {
-          var pa = pcs[m.from];
-          if (pa && m.sdp) pa.pc.setRemoteDescription(new RTCSessionDescription(m.sdp)).catch(function () {});
-          return;
-        }
-        if (m.type === 'meet-ice') {
-          var pi = pcs[m.from];
-          if (pi && m.candidate) pi.pc.addIceCandidate(new RTCIceCandidate(m.candidate)).catch(function () {});
-          return;
-        }
-      };
-    }).catch(function () { $('joinBtn').disabled = false; note('Camera or microphone was blocked. Allow both and try again.'); });
+    if (!stream) stream = new MediaStream();
+    $('lobby').classList.add('hidden'); $('stage').classList.remove('hidden');
+    $('preview').querySelector('video').srcObject = null;
+    var me = tile('me', myName + ' (you)', true);
+    play(me.video, stream, true);
+    applyMedia();
+    startedAt = Date.now(); tick(); clockTimer = setInterval(tick, 1000);
+    connect();
   };
-
-  $('muteBtn').onclick = function () {
-    muted = !muted;
-    if (stream) stream.getAudioTracks().forEach(function (t) { t.enabled = !muted; });
-    $('muteBtn').textContent = muted ? 'Unmute' : 'Mute';
-    $('muteBtn').classList.toggle('on', muted);
-  };
+  function connect() {
+    ws = new WebSocket(wsUrl);
+    ws.onopen = function () { ws.send(JSON.stringify({ t: 'join', meeting: meetingId, name: myName, pin: staffPin })); };
+    ws.onclose = function () { if (!left) banner('Connection lost. Reload the page to rejoin.', 8000); };
+    ws.onmessage = function (e) {
+      var m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      // hub messages -> the room's own names
+      if (m.t === 'signal') { m = m.data.sdp ? { type: m.data.sdp.type === 'offer' ? 'meet-offer' : 'meet-answer', from: m.from, sdp: m.data.sdp } : { type: 'meet-ice', from: m.from, candidate: m.data.candidate }; }
+      else if (m.t === 'joined') { isHost = m.host; waitingList = m.waiting || []; hideWaiting(); hostUi(); m = { type: 'meet-joined', peers: m.peers }; }
+      else if (m.t === 'peer-joined') m = { type: 'meet-peer-joined', id: m.id, name: m.name };
+      else if (m.t === 'peer-left') m = { type: 'meet-peer-left', id: m.id };
+      else if (m.t === 'error') m = { type: 'meet-error', text: m.text };
+      else if (m.t === 'waiting' && m.list) { waitingList = m.list; hostUi(); people(); return; }
+      else if (m.t === 'waiting') { showWaiting(m.hostsHere); return; }
+      else if (m.t === 'knock') { banner(m.name + ' would like to join. Open People to let them in.', 6000); try { new Audio().play().catch(function () {}); } catch (x) {} return; }
+      else if (m.t === 'denied') return gone('The host did not let you in', 'You can try the link again later.');
+      else if (m.t === 'kicked') return gone('You were removed from the meeting', 'Removed by ' + (m.by || 'the host') + '.');
+      else if (m.t === 'ended') return gone('The meeting has ended', 'Ended by ' + (m.by || 'the host') + '.');
+      if (m.type === 'meet-error') { banner(m.text || 'Could not join.', 8000); return; }
+      if (m.type === 'meet-joined') { (m.peers || []).forEach(function (p) { connectTo(p.id, p.name); }); return; }
+      if (m.type === 'meet-peer-joined') { ensurePeer(m.id, m.name); banner(m.name + ' joined'); return; }
+      if (m.type === 'meet-peer-left') { var p = peers[m.id]; if (p) banner(p.name + ' left'); closePeer(m.id); return; }
+      if (m.type === 'meet-offer') {
+        var po = ensurePeer(m.from, null);
+        po.pc.setRemoteDescription(new RTCSessionDescription(m.sdp)).then(function () { flush(po); return po.pc.createAnswer(); })
+          .then(function (a) { return po.pc.setLocalDescription(a); }).then(function () { send({ type: 'meet-answer', to: m.from, sdp: po.pc.localDescription }); }).catch(function () {});
+        return;
+      }
+      if (m.type === 'meet-answer') { var pa = peers[m.from]; if (pa && m.sdp) pa.pc.setRemoteDescription(new RTCSessionDescription(m.sdp)).then(function () { flush(pa); }).catch(function () {}); return; }
+      if (m.type === 'meet-ice') {
+        var pi = peers[m.from]; if (!pi || !m.candidate) return;
+        if (pi.pc.remoteDescription && pi.pc.remoteDescription.type) pi.pc.addIceCandidate(new RTCIceCandidate(m.candidate)).catch(function () {});
+        else pi.pending.push(m.candidate);
+      }
+    };
+  }
+  function flush(p) { p.pending.splice(0).forEach(function (c) { p.pc.addIceCandidate(new RTCIceCandidate(c)).catch(function () {}); }); }
+  function send(o) {
+    if (!ws || ws.readyState !== 1) return;
+    var out = o.type === 'meet-offer' || o.type === 'meet-answer' ? { t: 'signal', to: o.to, data: { sdp: o.sdp } } : o.type === 'meet-ice' ? { t: 'signal', to: o.to, data: { candidate: o.candidate } } : o.type === 'meet-leave' ? null : o;
+    if (out) ws.send(JSON.stringify(out)); else if (o.type === 'meet-leave') try { ws.close(); } catch (e) {}
+  }
+  var waitEl = null;
+  function showWaiting(hostsHere) {
+    if (waitEl) return;
+    waitEl = document.createElement('div');
+    waitEl.style.cssText = 'position:fixed;inset:0;z-index:30;background:rgba(32,33,36,.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:17px -apple-system,Segoe UI,sans-serif';
+    waitEl.innerHTML = '<div style="width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#8AB4F8;animation:spin 1s linear infinite;margin-bottom:22px"></div><h2 style="margin:0 0 8px;font-weight:600">Asking to join…</h2><p style="color:#BDC1C6;margin:0">' + (hostsHere ? 'Someone in the meeting will let you in soon.' : 'The Str8Tech team has been told you are here. You will join as soon as they let you in.') + '</p><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
+    document.body.appendChild(waitEl);
+  }
+  function hideWaiting() { if (waitEl) { waitEl.remove(); waitEl = null; } }
+  function gone(title, sub) {
+    left = true; hideWaiting();
+    Object.keys(peers).forEach(closePeer);
+    if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+    try { ws && ws.close(); } catch (e) {}
+    document.body.innerHTML = '<div class="left"><h1>' + esc(title) + '</h1><p class="muted">' + esc(sub) + '</p><div class="btns"><a class="btn" href="https://str8tech.ca/">Visit str8tech.ca</a></div></div>';
+  }
+  function hostCmd(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+  function hostUi() {
+    var pb = $('peopleBtn'); if (!pb) return;
+    var n = $('pcount'); if (n && waitingList.length) n.textContent = '+' + waitingList.length;
+    if (isHost && !$('endAllBtn')) {
+      var b = document.createElement('button'); b.className = 'cb plain opt'; b.id = 'endAllBtn'; b.title = 'End meeting for everyone'; b.style.cssText = 'width:auto;padding:0 14px;border-radius:24px;font-size:13.5px;font-weight:600;color:#F28B82';
+      b.textContent = 'End for all';
+      b.onclick = function () { if (confirm('End the meeting for everyone?')) hostCmd({ t: 'end' }); };
+      pb.parentNode.insertBefore(b, pb);
+    }
+  }
+  function curVideo() { return screenTrack || (camOn ? camTrack : null); }
+  function ensurePeer(id, name) {
+    if (peers[id]) { if (name && peers[id].name === 'Guest') { peers[id].name = name; peers[id].tile.querySelector('.nm').textContent = name; } return peers[id]; }
+    var t = tile(id, name || 'Guest', false);
+    var pc = new RTCPeerConnection(ICE);
+    var p = peers[id] = { pc: pc, name: name || 'Guest', tile: t.el, video: t.video, stream: new MediaStream(), pending: [] };
+    play(t.video, p.stream, false);
+    pc.onicecandidate = function (e) { if (e.candidate) send({ type: 'meet-ice', to: id, candidate: e.candidate }); };
+    pc.ontrack = function (e) {
+      p.stream.getTracks().forEach(function (x) { if (x.kind === e.track.kind) p.stream.removeTrack(x); });
+      p.stream.addTrack(e.track);
+      play(t.video, p.stream, false);
+      if (e.track.kind === 'video') {
+        var upd = function () { p.tile.classList.toggle('novideo', e.track.muted || e.track.readyState !== 'live'); };
+        e.track.onmute = upd; e.track.onunmute = upd; e.track.onended = upd; upd();
+      } else meter(p);
+    };
+    pc.onconnectionstatechange = function () {
+      var s = pc.connectionState, st = p.tile.querySelector('.st');
+      st.textContent = s === 'connected' ? '' : s === 'failed' ? 'Could not connect' : s === 'disconnected' ? 'Reconnecting…' : 'Connecting…';
+      if (s === 'failed' && p.offerer) pc.createOffer({ iceRestart: true }).then(function (o) { return pc.setLocalDescription(o); }).then(function () { send({ type: 'meet-offer', to: id, sdp: pc.localDescription }); }).catch(function () {});
+    };
+    // Same tracks the old room page sends (one audio + one video), so both pages talk to each other.
+    var a = stream.getAudioTracks()[0];
+    if (a) pc.addTrack(a, stream); else pc.addTransceiver('audio', { direction: 'recvonly' });
+    var v = curVideo();
+    if (v) pc.addTrack(v, stream); else if (camTrack) pc.addTrack(camTrack, stream); else pc.addTransceiver('video', { direction: 'recvonly' });
+    p.tile.querySelector('.st').textContent = 'Connecting…';
+    layout(); people();
+    return p;
+  }
+  function connectTo(id, name) {
+    var p = ensurePeer(id, name); p.offerer = true;
+    p.pc.createOffer().then(function (o) { return p.pc.setLocalDescription(o); }).then(function () { send({ type: 'meet-offer', to: id, sdp: p.pc.localDescription }); }).catch(function () {});
+  }
+  function closePeer(id) { var p = peers[id]; if (!p) return; try { p.pc.close(); } catch (e) {} clearInterval(p.meter); p.tile.remove(); delete peers[id]; layout(); people(); }
+  function tile(id, name, isMe) {
+    var el = document.createElement('div'); el.className = 'tile' + (isMe ? ' me' : ''); el.id = 'tile-' + id;
+    el.innerHTML = '<video autoplay playsinline' + (isMe ? ' muted' : '') + '></video>' + av(name) + '<span class="nm"></span><span class="st"></span>';
+    el.querySelector('.nm').textContent = name;
+    $('grid').appendChild(el);
+    layout();
+    return { el: el, video: el.querySelector('video') };
+  }
+  function layout() {
+    var g = $('grid'), n = g.children.length;
+    g.classList.toggle('pip', n === 2);
+    var shown = n === 2 ? 1 : n, portrait = innerHeight > innerWidth;
+    g.style.setProperty('--cols', shown <= 1 ? 1 : portrait ? (shown <= 3 ? 1 : 2) : shown <= 4 ? 2 : shown <= 9 ? 3 : 4);
+    var c = $('pcount'); if (c) c.textContent = n;
+  }
+  window.addEventListener('resize', layout);
+  var actx = null;
+  function meter(p) {
+    try {
+      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      var an = actx.createAnalyser(); an.fftSize = 512;
+      actx.createMediaStreamSource(new MediaStream(p.stream.getAudioTracks())).connect(an);
+      var buf = new Uint8Array(512);
+      clearInterval(p.meter);
+      p.meter = setInterval(function () { an.getByteTimeDomainData(buf); var s = 0; for (var i = 0; i < 512; i++) { var x = (buf[i] - 128) / 128; s += x * x; } p.tile.classList.toggle('speaking', Math.sqrt(s / 512) > .04); }, 250);
+    } catch (e) {}
+  }
+  function eachVideoSender(fn) { Object.keys(peers).forEach(function (id) { peers[id].pc.getSenders().forEach(function (s) { if (s.track ? s.track.kind === 'video' : false) fn(s); }); peers[id].pc.getTransceivers().forEach(function (t) { if (!t.sender.track && t.receiver.track && t.receiver.track.kind === 'video') fn(t.sender); }); }); }
+  function applyMedia() {
+    stream.getAudioTracks().forEach(function (t) { t.enabled = micOn; });
+    var v = curVideo();
+    eachVideoSender(function (s) { s.replaceTrack(v).catch(function () {}); });
+    var me = $('tile-me');
+    if (me) {
+      play(me.querySelector('video'), v ? new MediaStream([v]) : null, true);
+      me.classList.toggle('novideo', !v); me.classList.toggle('screen', !!screenTrack); me.classList.toggle('back', facing === 'environment');
+      me.querySelector('.nm').innerHTML = (micOn ? '' : svg('micOff')) + esc(myName + ' (you)');
+    }
+    $('micBtn').innerHTML = svg(micOn ? 'mic' : 'micOff'); $('micBtn').classList.toggle('off', !micOn);
+    $('camBtn').innerHTML = svg(camOn ? 'cam' : 'camOff'); $('camBtn').classList.toggle('off', !camOn);
+    $('shareBtn').classList.toggle('on', !!screenTrack);
+  }
+  $('micBtn').onclick = function () { if (!stream.getAudioTracks().length) { banner('No microphone. Allow it in your browser settings.'); return; } micOn = !micOn; applyMedia(); };
   $('camBtn').onclick = function () {
-    camOff = !camOff;
-    if (stream) stream.getVideoTracks().forEach(function (t) { t.enabled = !camOff; });
-    $('camBtn').textContent = camOff ? 'Camera on' : 'Camera off';
-    $('camBtn').classList.toggle('on', camOff);
+    if (camOn) { camOn = false; if (camTrack) { camTrack.stop(); stream.removeTrack(camTrack); camTrack = null; } applyMedia(); return; }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } } }).then(function (s) {
+      camTrack = s.getVideoTracks()[0]; stream.addTrack(camTrack); camOn = true; applyMedia();
+    }).catch(function () { banner('Could not turn on the camera.'); });
   };
   $('flipBtn').onclick = function () {
-    if (!stream) return;
+    if (!camOn) return;
     facing = facing === 'user' ? 'environment' : 'user';
-    var oldTrack = stream.getVideoTracks()[0];
-    navigator.mediaDevices.getUserMedia({ video: { facingMode: facing }, audio: false }).then(function (s) {
-      var nt = s.getVideoTracks()[0];
-      if (!nt) { s.getTracks().forEach(function (t) { t.stop(); }); throw new Error('no track'); }
-      Object.keys(pcs).forEach(function (id) {
-        var sender = pcs[id].pc.getSenders().find(function (x) { return x.track && x.track.kind === 'video'; });
-        if (sender) sender.replaceTrack(nt);
-      });
-      if (oldTrack) oldTrack.stop();
-      stream.removeTrack(oldTrack);
-      stream.addTrack(nt);
-      var me = document.querySelector('#tile-me video');
-      if (me) me.srcObject = stream;
-    }).catch(function () { facing = facing === 'user' ? 'environment' : 'user'; note('Could not switch camera.'); });
+    if (camTrack) { camTrack.stop(); stream.removeTrack(camTrack); }
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: { exact: facing } } }).catch(function () { return navigator.mediaDevices.getUserMedia({ video: { facingMode: facing } }); })
+      .then(function (s) { camTrack = s.getVideoTracks()[0]; stream.addTrack(camTrack); applyMedia(); }).catch(function () { banner('Could not switch cameras.'); });
   };
+  $('shareBtn').onclick = function () {
+    if (screenTrack) { screenTrack.stop(); screenTrack = null; applyMedia(); return; }
+    navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 15 } }, audio: false }).then(function (s) {
+      screenTrack = s.getVideoTracks()[0]; screenTrack.onended = function () { screenTrack = null; applyMedia(); };
+      applyMedia(); banner('You are presenting your screen');
+    }).catch(function () {});
+  };
+  function people() {
+    var l = $('plist'); if (!l) return;
+    var html = '';
+    if (isHost && waitingList.length) html += '<div style="font-size:12px;font-weight:700;color:#5F6368;padding:6px 12px">WAITING TO JOIN</div>' + waitingList.map(function (w) { return '<div class="pp">' + av(w.name) + '<span style="flex:1">' + esc(w.name) + '</span><button class="btn sm ghost" data-deny="' + w.id + '">Deny</button><button class="btn sm" data-admit="' + w.id + '">Admit</button></div>'; }).join('') + (waitingList.length > 1 ? '<button class="btn soft sm" data-admitall style="margin:4px 12px 10px">Admit all</button>' : '') + '<div style="font-size:12px;font-weight:700;color:#5F6368;padding:10px 12px 6px">IN THE MEETING</div>';
+    html += '<div class="pp">' + av(myName) + '<span>' + esc(myName) + ' (you)</span></div>';
+    Object.keys(peers).forEach(function (id) { html += '<div class="pp">' + av(peers[id].name) + '<span style="flex:1">' + esc(peers[id].name) + '</span>' + (isHost ? '<button class="btn sm ghost" data-kick="' + id + '" style="color:#C5221F">Remove</button>' : '') + '</div>'; });
+    l.innerHTML = html;
+    l.onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.admit) hostCmd({ t: 'admit', id: b.dataset.admit }); if (b.dataset.deny) hostCmd({ t: 'deny', id: b.dataset.deny }); if (b.hasAttribute('data-admitall')) hostCmd({ t: 'admit-all' }); if (b.dataset.kick && confirm('Remove ' + peers[b.dataset.kick].name + ' from the meeting?')) hostCmd({ t: 'kick', id: b.dataset.kick }); };
+  }
+  $('peopleBtn').onclick = function () { $('people').classList.toggle('hidden'); people(); };
+  $('peopleClose').onclick = function () { $('people').classList.add('hidden'); };
+  $('inviteBtn').onclick = $('linkBtn').onclick = function () { copy(inviteUrl); };
+  var clockTimer = null;
+  function tick() {
+    if (!$('clock')) return;
+    $('clock').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
+  }
+  var left = false;
   $('leaveBtn').onclick = function () {
+    left = true;
+    clearInterval(clockTimer);
     send({ type: 'meet-leave' });
-    Object.keys(pcs).forEach(closePeer);
+    Object.keys(peers).forEach(closePeer);
     if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
-    if (ws) try { ws.close(); } catch (e) {}
-    location.href = './';
+    if (screenTrack) screenTrack.stop();
+    try { ws && ws.close(); } catch (e) {}
+    var staff = !!profileName;
+    document.body.innerHTML = '<div class="left"><h1>You left the meeting</h1><p class="muted">' + esc(meeting ? meeting.title : '') + '</p><div class="btns"><button class="btn ghost" onclick="location.reload()">Rejoin</button>' + (staff ? '<a class="btn" href="https://crewbot.tailb88b1c.ts.net/admin/meetings.html">Back to Meetings</a>' : '<a class="btn" href="https://str8tech.ca/">Visit str8tech.ca</a>') + '</div></div>';
   };
+  window.addEventListener('pagehide', function () { if (!left) send({ type: 'meet-leave' }); });
 })();
 </script>
 </body>
