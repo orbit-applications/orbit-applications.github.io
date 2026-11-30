@@ -14,7 +14,7 @@
   .logo { font-weight: 800; font-size: 22px; }
   .logo span { color: var(--lime); }
   h1 { font-size: clamp(26px, 6.5vw, 36px); margin: 14px 0 4px; line-height: 1.15; }
-  .state { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; background: #222; margin: 6px 0 14px; }
+  .state { display: inline-block; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 16px; background: #222; color: #fff; margin: 6px 0 14px; }
   .state.hold { background: var(--lime); color: #fff; animation: blink 1.2s infinite; }
   .state.human { background: var(--lime); color: #fff; }
   .state.ended { background: #D9D9E0; color: var(--dim); }
@@ -32,26 +32,26 @@
   .who { display: block; font-size: 13px; color: var(--dim); margin-bottom: 2px; }
   .sys { text-align: center; color: var(--dim); font-size: 14px; margin: 8px 0; }
   .pin { display: flex; gap: 10px; margin-top: 16px; }
-  .pin input { flex: 1; min-width: 0; min-height: 60px; font-size: 24px; border-radius: 14px; border: 2px solid #D9D9E0; background: #FFFFFF; color: #fff; padding: 0 14px; letter-spacing: 4px; }
+  .pin input { flex: 1; min-width: 0; min-height: 60px; font-size: 24px; border-radius: 14px; border: 2px solid #D9D9E0; background: #FFFFFF; color: #1D1D1F; padding: 0 14px; letter-spacing: 4px; }
   .pin .btn { width: 110px; margin: 0; min-height: 60px; font-size: 20px; }
-  .names .btn { background: #F0F0F3; color: #fff; border: 2px solid #D9D9E0; }
+  .names .btn { background: #F0F0F3; color: #1D1D1F; border: 2px solid #D9D9E0; }
   .names .btn:hover, .names .btn:focus-visible { border-color: var(--lime); }
   .locked { background: #F0F0F3; border: 2px solid var(--lime); border-radius: 18px; padding: 18px; font-size: 22px; font-weight: 800; text-align: center; margin: 10px 0; }
   .controls { margin: 4px 0 6px; }
-  .btn.hold { background: #F0F0F3; color: #fff; border: 2px solid var(--lime); }
+  .btn.hold { background: #F0F0F3; color: #1D1D1F; border: 2px solid var(--lime); }
   .btn.hold.on { background: var(--lime); color: #fff; }
-  .btn.video { background: #F0F0F3; color: #fff; border: 2px solid var(--lime); min-height: 60px; font-size: 20px; }
+  .btn.video { background: #F0F0F3; color: #1D1D1F; border: 2px solid var(--lime); min-height: 60px; font-size: 20px; }
   .videoBox { position: relative; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); margin: 10px 0; }
   .videoBox video.remote { width: 100%; display: block; background: #000; aspect-ratio: 4/3; object-fit: cover; }
   .videoBox video.self { position: absolute; right: 10px; bottom: 10px; width: 30%; max-width: 160px; border-radius: 12px; border: 2px solid #fff; background: #000; object-fit: cover; }
   .vidBtns { display: flex; gap: 10px; margin: 10px 0; }
-  .vidBtns .btn { flex: 1; min-height: 56px; font-size: 18px; background: #F0F0F3; color: #fff; border: 2px solid #D9D9E0; }
-  .vidBtns .btn.end { background: var(--red); border-color: var(--red); }
+  .vidBtns .btn { flex: 1; min-height: 56px; font-size: 18px; background: #F0F0F3; color: #1D1D1F; border: 2px solid #D9D9E0; }
+  .vidBtns .btn.end { background: var(--red); border-color: var(--red); color: #fff; }
   .xfer { display: flex; gap: 10px; }
-  .xfer .btn { flex: 1; min-width: 0; min-height: 60px; font-size: 19px; background: #F0F0F3; color: #fff; border: 2px solid #D9D9E0; }
+  .xfer .btn { flex: 1; min-width: 0; min-height: 60px; font-size: 19px; background: #F0F0F3; color: #1D1D1F; border: 2px solid #D9D9E0; }
   .controls .btn:disabled { opacity: .4; }
   .link { background: none; border: 0; color: var(--dim); font-size: 15px; text-decoration: underline; padding: 6px 0; cursor: pointer; }
-  .list a { display: block; padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: #fff; text-decoration: none; margin: 10px 0; font-weight: 700; }
+  .list a { display: block; padding: 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: #1D1D1F; text-decoration: none; margin: 10px 0; font-weight: 700; }
   .hidden { display: none !important; }
 
   .logo span { color: #0A66FF; }
@@ -123,7 +123,7 @@
   var ws = null, relay = null, live = false, ended = false;
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, wantListen = false;
   var mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  var T = window.__takeover = { state: '', tookOver: false, takenBy: null, relay: null, onHold: false, transferTo: null, transferredTo: null, offered: false };
+  var T = window.__takeover = { state: '', tookOver: false, takenBy: null, relay: null, onHold: false, transferTo: null, transferredTo: null, offered: false, offerTimer: null, rejoined: false };
   var LABEL = { ai: 'Talking to the AI', message: 'AI is taking a message', order: 'AI is taking a website order', holding: 'Waiting for you — take over now!', human: "You're live with the caller", wrapup: 'AI is wrapping up', ended: 'Call ended' };
   var last = {}; // the latest status from the server
 
@@ -155,18 +155,40 @@
     $('state').textContent = label;
     $('state').className = 'state ' + cls;
     $('takeBtn').disabled = s === 'ended' || (!T.offered && (s === 'human' || !!T.takenBy));
-    if (s === 'ended') { ended = true; $('title').textContent = 'Call ended'; $('takeBtn').classList.add('hidden'); $('hangBtn').classList.add('hidden'); $('controls').classList.add('hidden'); stopAll(); }
+    if (s === 'ended') { ended = true; clearTransferScreens(); $('title').textContent = 'Call ended'; $('note').textContent = 'You can close this page.'; $('takeBtn').classList.add('hidden'); $('hangBtn').classList.add('hidden'); $('controls').classList.add('hidden'); stopAll(); }
   }
 
+  // Wipe every transfer/lock/offer screen (used when the call ends).
+  function clearTransferScreens() {
+    if (T.offerTimer) { clearTimeout(T.offerTimer); T.offerTimer = null; }
+    T.offered = false; T.transferTo = null; T.transferredTo = null; T.takenBy = null;
+    $('locked').classList.add('hidden');
+    $('locked').textContent = '';
+    $('takeBtn').classList.remove('hidden');
+    $('changeName').classList.remove('hidden');
+  }
+  // I am the one on this call (fresh socket after a refresh): rejoin it
+  // instead of locking myself out of my own call.
+  function rejoinCall() {
+    if (T.rejoined) return;
+    T.rejoined = true;
+    $('takeBtn').disabled = true;
+    if (ws && ws.readyState === 1) ws.send(JSON.stringify({ type: 'takeover', name: me() }));
+  }
   // Who may join, from the server's status. During a transfer only the named person can.
   function onStatus(m) {
     last = m;
     show('callView');
     T.transferTo = m.transferTo || null;
     T.onHold = !!m.onHold;
+    // The call is over: clear every transfer/lock screen first — a stale
+    // lock box must never outlive the call, on this load or any refresh.
+    if (m.ended || m.state === 'ended') { setState('ended'); return; }
     if (T.tookOver) renderControls();
     else if (m.transferTo && m.transferTo === me()) offer(m.transferFrom);
+    else if (m.transferTo && m.takenBy === me()) { T.transferTo = m.transferTo; renderControls(); }
     else if (m.transferTo) lock('This call was transferred to ' + m.transferTo, m.takenBy);
+    else if (m.takenBy === me()) rejoinCall();
     else if (m.takenBy) lock(T.transferredTo === m.takenBy ? 'You transferred the call to ' + m.takenBy : 'Already taken over by ' + m.takenBy, m.takenBy);
     else unlock();
     setState(m.state);
@@ -217,6 +239,7 @@
 
   // Someone else has the call (or it is being transferred to someone else): no button, no audio, just who has it.
   function lock(text, by) {
+    if (T.offerTimer) { clearTimeout(T.offerTimer); T.offerTimer = null; }
     if (T.tookOver) return;
     T.offered = false;
     T.takenBy = by || 'someone else';
@@ -230,7 +253,8 @@
   }
   // Nobody has the call yet.
   function unlock() {
-    T.offered = false; T.takenBy = null;
+    if (T.offerTimer) { clearTimeout(T.offerTimer); T.offerTimer = null; }
+    T.offered = false; T.takenBy = null; T.transferredTo = null;
     $('locked').classList.add('hidden');
     $('takeBtn').classList.remove('hidden');
     $('changeName').classList.remove('hidden');
@@ -246,9 +270,20 @@
     $('takeBtn').textContent = 'Join the call as ' + me();
     $('title').textContent = (from || 'Someone') + ' transferred this call to you';
     $('note').textContent = 'The caller is on hold. Join within 30 seconds.';
+    // If the server never tells this page the transfer ended (timeout, call
+    // over, dropped socket), do not sit on this screen forever.
+    if (T.offerTimer) clearTimeout(T.offerTimer);
+    T.offerTimer = setTimeout(function () {
+      if (!T.offered || T.tookOver || ended) return;
+      T.offered = false;
+      $('takeBtn').classList.add('hidden');
+      $('title').textContent = 'Transfer expired';
+      $('note').textContent = 'Nobody joined in 30 seconds — the call went back to ' + (from || 'the advisor') + '. You can close this page.';
+    }, 30000);
   }
 
   function tookOver(by) {
+    if (T.offerTimer) { clearTimeout(T.offerTimer); T.offerTimer = null; }
     T.tookOver = true; T.offered = false; T.transferredTo = null;
     T.takenBy = by || me();
     $('locked').classList.add('hidden');
