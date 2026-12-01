@@ -6,9 +6,9 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
 <title>Meeting · Str8Tech</title>
-<link rel="icon" href="https://crewbot.tailb88b1c.ts.net/admin/img/favicon-64.png">
-<link rel="apple-touch-icon" href="https://crewbot.tailb88b1c.ts.net/admin/img/apple-touch-icon.png">
-<link rel="stylesheet" href="https://crewbot.tailb88b1c.ts.net/admin/suite.css">
+<link rel="icon" href="https://str8tech.tailb88b1c.ts.net/admin/img/favicon-64.png">
+<link rel="apple-touch-icon" href="https://str8tech.tailb88b1c.ts.net/admin/img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://str8tech.tailb88b1c.ts.net/admin/suite.css">
 <style>
   html, body { height: 100%; }
   body { overflow-x: hidden; }
@@ -96,7 +96,7 @@
 </head>
 <body>
 <div class="lobby" id="lobby">
-  <div class="lb-top"><img src="https://crewbot.tailb88b1c.ts.net/admin/img/icon-192.png" alt="">Str8Tech Meetings</div>
+  <div class="lb-top"><img src="https://str8tech.tailb88b1c.ts.net/admin/img/icon-192.png" alt="">Str8Tech Meetings</div>
   <div class="lb-main">
     <div class="preview off" id="preview">
       <video autoplay playsinline muted></video>
@@ -447,7 +447,7 @@
     if (screenTrack) screenTrack.stop();
     try { ws && ws.close(); } catch (e) {}
     var staff = !!profileName;
-    document.body.innerHTML = '<div class="left"><h1>You left the meeting</h1><p class="muted">' + esc(meeting ? meeting.title : '') + '</p><div class="btns"><button class="btn ghost" onclick="location.reload()">Rejoin</button>' + (staff ? '<a class="btn" href="https://crewbot.tailb88b1c.ts.net/admin/meetings.html">Back to Meetings</a>' : '<a class="btn" href="https://str8tech.ca/">Visit str8tech.ca</a>') + '</div></div>';
+    document.body.innerHTML = '<div class="left"><h1>You left the meeting</h1><p class="muted">' + esc(meeting ? meeting.title : '') + '</p><div class="btns"><button class="btn ghost" onclick="location.reload()">Rejoin</button>' + (staff ? '<a class="btn" href="https://str8tech.tailb88b1c.ts.net/admin/meetings.html">Back to Meetings</a>' : '<a class="btn" href="https://str8tech.ca/">Visit str8tech.ca</a>') + '</div></div>';
   };
   window.addEventListener('pagehide', function () { if (!left) send({ type: 'meet-leave' }); });
 })();

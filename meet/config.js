@@ -2,7 +2,7 @@
 
 window.STR8TECH_CALL = {
 
-  server: 'https://crewbot.tailb88b1c.ts.net',
+  server: 'https://str8tech.tailb88b1c.ts.net',
 
 };
 

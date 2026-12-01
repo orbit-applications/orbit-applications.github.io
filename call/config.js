@@ -1,6 +1,6 @@
 // Where the call server lives (Tailscale Funnel URL). Change only this line if it moves.
 window.STR8TECH_CALL = {
-  server: 'https://crewbot.tailb88b1c.ts.net',
+  server: 'https://str8tech.tailb88b1c.ts.net',
 };
 
 // Shared helper: the server URL is fixed. There is deliberately NO
