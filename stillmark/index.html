@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stillmark — A camera coach for iPhone</title>
+<meta name="description" content="Find your angle with live composition guidance, hands-free capture, repeat photography and 42 film looks. Coming to iPhone. Join the Android waitlist.">
+<link rel="canonical" href="https://str8tech.ca/stillmark/">
+<meta property="og:title" content="Stillmark — Find the shot. Keep the feeling.">
+<meta property="og:image" content="https://str8tech.ca/stillmark/coach-1.jpg">
+<meta name="theme-color" content="#f8f7f2"><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="phone" viewBox="0 0 24 24"><rect x="5.5" y="1.5" width="13" height="21" rx="3.5"/><path d="M10 4h4M10 20h4"/></symbol></svg>
+<header class="wrap"><a class="brand" href="#home"><img width="36" height="36" src="icon.png" alt="">stillmark<span>.</span></a>
+<nav><a href="#camera">Camera</a><a href="#film">Film looks</a><a href="#plans">Pricing</a><a href="#faq">FAQ</a></nav>
+<a href="#android" class="navjoin">Android waitlist ↘</a></header>
+<main id="home">
+<section class="wrap hero">
+<div class="intro"><div class="label"><i></i><span class="availability">Coming to iPhone</span></div>
+<h1>Find the shot.<br><em>Keep the feeling.</em></h1>
+<p>Line up the gold dot with the crosshair. Stillmark adjusts zoom and exposure, then takes one photo when you hold steady.</p>
+<div class="actions"><button class="download"><svg aria-hidden="true"><use href="#phone"/></svg>Download for iPhone</button><a href="#camera" class="tour">See how it works ↓</a></div>
+<small class="release">iOS 17 or later · App Store release pending</small>
+</div>
+<figure class="viewfinder" aria-label="Illustration of the Stillmark camera coach">
+<img src="coast.jpg" width="1086" height="1448" alt="A wooden speedboat crossing turquoise water off the Italian coast">
+<div class="camera-top"><span>◉ &nbsp; COACH</span><span>3:4</span></div>
+<div class="focus"><i></i><i></i><i></i><i></i><b>+</b></div>
+<div class="camera-bottom"><strong>✓ &nbsp; In frame</strong><span>ISO 100 &nbsp;&nbsp; 1/1000 s &nbsp;&nbsp; 1.5×</span></div>
+</figure>
+</section>
+<section id="camera" class="dark"><div class="wrap block">
+<div class="label">01 &nbsp; / &nbsp; Camera coach</div>
+<h2>Where should I stand?</h2>
+<div class="steps">
+<article><svg viewBox="0 0 80 60"><path d="M6 20V7h17m34 0h17v13M6 40v13h17m34 0h17V40"/><circle cx="40" cy="30" r="12"/><circle cx="40" cy="30" r="2"/></svg><h3>Choose your subject</h3><p>Tap a face or object, draw a frame, or use Find & shoot. A gold dot moves with your subject.</p></article>
+<article><svg viewBox="0 0 80 60"><path d="M9 8h62v44H9zM30 8v44M50 8v44M9 23h62M9 37h62"/><circle cx="50" cy="23" r="5"/></svg><h3>Follow the frame</h3><p>Pick the center or either third. Move the camera until the dot meets the crosshair. Level the wings and watch the ring turn green.</p></article>
+<article><svg viewBox="0 0 80 60"><circle cx="40" cy="30" r="24"/><circle cx="40" cy="30" r="18"/><path d="m30 30 7 7 13-14"/></svg><h3>Let the shutter wait</h3><p>Turn on Auto shot. Once focus, exposure and framing settle, hold steady for 1.1 seconds. Stillmark takes one photo and switches Auto shot off.</p></article>
+</div>
+<div class="coach-gallery" aria-label="Stillmark Coach in three steps">
+<img src="coach-1.jpg" width="560" height="1217" alt="Stillmark finds a subject and frames it with a gold rectangle">
+<img src="coach-2.jpg" width="560" height="1217" loading="lazy" alt="The green alignment ring fills as you hold steady">
+<img src="coach-3.jpg" width="560" height="1217" loading="lazy" alt="The resulting photo can be cropped and saved">
+</div>
+<div class="manual"><b>Prefer manual control?</b> Set ISO, shutter speed, exposure compensation and flash. Use the grid, horizon level or timer, and shoot RAW on supported cameras.</div>
+</div></section>
+<section class="wrap block split" id="film">
+<div><div class="label">02 &nbsp; / &nbsp; Film studio</div><h2>One afternoon.<br><em>42 looks.</em></h2>
+<p>Try four of them on the same scene. Switch back to Clean to see what changed.</p>
+<div class="switch" role="group" aria-label="Illustrative film previews">
+<button data-look="clean" aria-pressed="false">Clean</button><button data-look="retro" aria-pressed="true">1988 Cam</button><button data-look="instant" aria-pressed="false">Instant 600</button><button data-look="single" aria-pressed="false">Disposable</button></div>
+<p id="description" aria-live="polite">A warm 35 mm look with a date stamp in the corner, like a late ’80s compact.</p></div>
+<figure class="print" data-style="retro"><img src="terrace.jpg" loading="lazy" width="1536" height="1024" alt="A woman in a red sundress overlooking the Amalfi coast"><span>88.07.16</span></figure>
+</section>
+<section class="wrap block split repeat">
+<figure class="repeat-shot"><img src="terrace.jpg" loading="lazy" alt="An example photo of the coast with a translucent reference over it"><img src="terrace.jpg" class="echo" loading="lazy" alt=""></figure>
+<div><div class="label">03 &nbsp; / &nbsp; Repeat shots</div><h2>Same place.<br><em>Another day.</em></h2>
+<p>Choose an earlier photo from your roll and use it as a transparent guide. Match the skyline or the line of a doorway, take the new shot, then share the two photos together.</p>
+<label class="align">Try lining up the two views<input type="range" min="-50" max="50" value="25" id="align"></label><small id="matched" role="status">Slide to match the horizon.</small></div>
+</section>
+<section class="wrap block split edit"><div><div class="label">Long exposure</div><h2>Let light move.<br><em>Keep the city glowing.</em></h2></div><div><p>Capture light trails, smooth moving water or create motion blur. Choose an exposure from half a second to eight seconds, or switch to Auto ×6 for a sequence of photos. Keep your iPhone steady for best results.</p></div></section>
+<section class="wrap block split edit"><div><div class="label">04 &nbsp; / &nbsp; Video studio</div><h2>Keep the motion.<br><em>Pick the mood later.</em></h2></div><div>
+<p>Record with sound or shoot silently. Bring in an existing clip, preview a film look and add a running clock. Save a finished copy to Photos while keeping the original recording.</p></div></section>
+<section class="wrap block edit"><div class="label">05 &nbsp; / &nbsp; Editing</div><h2>Keep the original. <em>Try it again.</em></h2>
+<div class="steps"><article><h3>Shape the light</h3><p>Recover detail in shadows, soften highlights or adjust a five-point tone curve. Tune hue, saturation and lightness across six color ranges.</p></article><article><h3>Make a print</h3><p>Try a square instant border, a paper frame or a strip of negative film. Add a date, caption or the camera settings from your shot.</p></article><article><h3>Revisit your roll</h3><p>Compare a full scene, portrait crop and close detail from one shot. Hold the preview to check the original. Reopen an edit later or save a favorite combination as a Pro recipe.</p></article></div></section>
+<section id="plans"><div class="wrap block"><div class="label">06 &nbsp; / &nbsp; Planned US pricing</div><h2>Start free. <em>Go deeper with Pro.</em></h2>
+<div class="plans"><article><h3>Stillmark</h3><strong>Free</strong><ul><li>Camera coach and Auto shot</li><li>16 film looks, video and time stamps</li><li>Color and light controls, cropping and borders</li><li>Watermark-free photo export</li></ul></article>
+<article class="dark"><h3>Stillmark Pro</h3><strong>$24.99 <small>/ year</small></strong><div>or $3.99 per month</div><ul><li>Everything in Free, plus 26 more film looks</li><li>Optional Claude AI framing advice and smart zoom</li><li>Grain, glow, light leaks and vignette</li><li>Negative, caption and camera settings frames</li><li>Save and reuse your own recipes</li></ul></article></div>
+<p class="note">Subscription prices are provisional. Plans renew automatically until canceled through your Apple account.</p>
+<button class="download"><svg aria-hidden="true"><use href="#phone"/></svg>Download for iPhone</button>
+</div></section>
+<section id="faq" class="wrap block split"><div><div class="label">07 &nbsp; / &nbsp; FAQ</div><h2>Before you shoot.</h2></div><div>
+<details><summary>When can I download Stillmark?</summary><p class="release">The iPhone app is in development for iOS 17 and later. The download button will open the App Store when the app is published.</p></details>
+<details><summary>Will it take photos without asking?</summary><p>In Coach, tapping a subject or Find & shoot starts Auto shot by default. It takes a single picture when the scene settles. Tap Cancel auto to cancel or press the shutter yourself.</p></details>
+<details><summary>Does Coach send my camera feed to AI?</summary><p>Tracking and metering run on your iPhone. If you enable Claude framing, each new Coach scan or subject tap can send one small image, the subject position and zoom to Anthropic for a framing suggestion. Turn it off to keep framing on your device.</p></details>
+<details><summary>Where do my photos go?</summary><p>Stillmark analyzes the scene on your iPhone and keeps originals and edits in its local library. With permission, new photos and original videos also save to Apple Photos by default. Turn this off in Quick settings. Export later edits separately. Your iCloud Photos and backup settings apply.</p></details>
+<details><summary>Can I edit photos I already have?</summary><p>Yes. Select Import, choose a photo and try looks, grading and print borders. Exporting saves a new copy.</p></details>
+<details><summary>Does every iPhone support RAW?</summary><p>RAW options depend on the selected camera and device. Stillmark checks the available formats before enabling RAW capture.</p></details>
+<details><summary>Is Android available?</summary><p>Android is in development. <a href="#android">Join the Android waitlist</a> for a launch email. Features may differ from the iPhone version.</p></details>
+</div></section>
+<section id="android" class="dark"><div class="wrap block split"><div><div class="label">Android release</div><h2>On Android?</h2><p>Get one email when Stillmark lands on Google Play.</p></div>
+<div><form id="join" data-endpoint="https://stillmark-waitlist-01a2942b.stillmark-01a2942b.workers.dev/waitlist"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"><input name="website" hidden tabindex="-1" autocomplete="off"><button class="join" type="submit">Join the waitlist for Android <span>→</span></button></form>
+<div id="message" role="status">We’ll use your address only for the Android launch notice. <a href="privacy/">Privacy policy</a>.</div></div></div></section>
+</main>
+<footer class="wrap"><a href="#home" class="brand">stillmark<span>.</span></a><span>© Stillmark 2026</span><a href="privacy/">Privacy</a><a href="support/">Support</a><a href="https://str8tech.ca/">Str8Tech</a></footer>
+<dialog aria-labelledby="title"><form method="dialog"><button aria-label="Close" class="close">×</button></form><img src="icon.png" width="60" height="60" alt=""><h2 id="title">Coming to iPhone.</h2><p>Stillmark is getting ready for the App Store. When it’s published, this button will take you straight to the listing.</p><small>Requires iOS 17 or later</small><button class="dismiss">Got it</button></dialog>
+</body></html>
