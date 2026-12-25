@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RIGPASS • Sim Racing</title><link rel="stylesheet" href="/rigpass/site.css"><script defer src="/rigpass/app.js"></script></head>
+<body><header><nav class="wrap"><a class="logo" href="/rigpass/" aria-label="Rigpass home"><i></i>RIG<span>PASS</span></a><a class="navlink" href="#games">Games</a><a class="navlink" href="#booking">Availability</a><a class="btn small" href="#booking">Book now <b>↗</b></a></nav></header>
+<main>
+<section class="hero"><div class="wrap"><div class="badge"><i></i> Walk-ins accepted</div>
+<h1>Take the<br><span>wheel.</span></h1>
+<p>One pro sim rig. Two racing worlds.<br>Pick your game and lock in your track time.</p>
+<a href="#booking" class="btn">Book a session <b>→</b></a></div></section>
+<section class="wrap" id="games"><div class="heading"><h2>Choose your <span>game</span></h2></div>
+<div class="cards">
+<button><div class="art"></div><strong>BeamNG.drive</strong><small>Physics sandbox</small><b>↗</b></button>
+<button><div class="art"></div><strong>Forza Horizon 6</strong><small>Open world / Japan</small><b>↗</b></button>
+</div></section>
+<section id="booking" class="wrap"><div class="heading"><h2>Book a <span>session</span></h2></div>
+<form id="reserve"><div class="details">
+<label>Driver name<input id="driver" autocomplete="given-name" placeholder="Your name" maxlength="60" required pattern=".*\S.*"></label>
+<label>Game<select id="game" required></select></label>
+<label>Session date<input type="date" id="date" required></label>
+<fieldset><legend>Duration in minutes</legend><div class="options" id="duration"></div></fieldset>
+</div>
+<div class="times"><h3>Available start times</h3><p id="hours">Edmonton time</p><div class="options" id="slots" aria-live="polite"></div>
+<p id="summary"></p><button class="btn" disabled id="submit">Confirm booking <b>→</b></button></div>
+</form><p id="error" role="alert"></p></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="/rigpass/"><i></i>RIG<span>PASS</span></a><a href="/rigpass/admin/">Staff sign in</a></div></footer>
+<dialog><div class="badge"><i></i>Booking confirmed</div><h2>You're <span>in.</span></h2><p id="receipt"></p><small>Booking reference</small><strong id="ref"></strong><button class="btn">Done</button></dialog>
+</body></html>
