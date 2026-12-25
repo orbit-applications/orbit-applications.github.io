@@ -66,4 +66,4 @@ $('#reserve').onsubmit=async e=>{
  finally{saving=false;update()}
 }
 $('dialog button').onclick=()=>dialog.close()
-init().catch(()=>{error.textContent='Unable to load the schedule. Reload this page to retry.'})
+init().catch(()=>{if(location.hostname==='str8tech.ca'){location.replace('https://str8tech.tailb88b1c.ts.net/rigpass/'+location.hash);return}error.textContent='Unable to load the schedule. Reload this page to retry.'})

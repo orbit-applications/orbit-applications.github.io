@@ -35,3 +35,5 @@ $('form').onsubmit=e=>{e.preventDefault();token=key.value.trim();key.value='';lo
 date.onchange=$('section button').onclick=()=>load()
 $('section button+button').onclick=()=>location.reload()
 window.onpagehide=()=>{seq++;token='';list.replaceChildren();panel.hidden=true;$('#login').hidden=false}
+
+if(location.hostname==='str8tech.ca')fetch('https://str8tech.tailb88b1c.ts.net/rigpass-api/config').catch(()=>location.replace('https://str8tech.tailb88b1c.ts.net/rigpass/admin/'))
